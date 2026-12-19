@@ -1,52 +1,55 @@
 {% load static %}
-
 <!doctype html>
-<html lang="en">    
+<html lang="uz">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
 
-    <title>{{ title }}</title>
+    <title>{% if active_filter_label %}{{ active_filter_label }} — {% endif %}{{ title }}</title>
 
-    <meta name="author" content="pixelcave">
+    <meta name="description" content="Sinflar va universitet kurslari bo'yicha darslar va o'quv materiallari portali.">
     <meta name="robots" content="noindex, nofollow">
-
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="">
-    <meta property="og:image" content="">
 
     <link rel="shortcut icon" href="{% static 'favicons/favicon.png' %}">
     <link rel="icon" type="image/png" sizes="192x192" href="{% static 'favicons/favicon-192x192.png' %}">
-    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'favicons/apple-touch-icon-180x180.png' %} ">
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'favicons/apple-touch-icon-180x180.png' %}">
 
     <link rel="stylesheet" id="css-main" href="{% static 'css/dashmix.min.css' %}">
-    <link rel="stylesheet" id="css-main" href="{% static 'css/TableStyle.css' %}">
+    <link rel="stylesheet" id="css-portal" href="{% static 'css/TableStyle.css' %}">
 </head>
 <body>
 <div id="page-container"
      class="sidebar-o sidebar-dark enable-page-overlay side-scroll page-header-fixed main-content-narrow">
-    <nav id="sidebar" aria-label="Main Navigation">
+    <nav id="sidebar" aria-label="Asosiy navigatsiya">
         <div class="bg-header-dark">
             <div class="content-header bg-white-5">
-                <a class="fw-semibold text-white tracking-wide" href="#">
-              <span class="smini-hidden">
-                Les<span class="opacity-75">sons</span>
-              </span>
+                <a class="fw-semibold text-white tracking-wide" href="{% url 'index' %}">
+                    <span class="smini-hidden">
+                        Les<span class="opacity-75">sons</span>
+                    </span>
                 </a>
-                <div>
-                    <button type="button" class="btn btn-sm btn-alt-secondary" data-toggle="class-toggle"
-                            data-target="#sidebar-style-toggler" data-class="fa-toggle-off fa-toggle-on"
+                <div class="d-flex align-items-center gap-1">
+                    <button type="button" class="btn btn-sm btn-alt-secondary"
+                            aria-label="Yon panel rangini almashtirish"
+                            data-toggle="class-toggle"
+                            data-target="#sidebar-style-toggler"
+                            data-class="fa-toggle-off fa-toggle-on"
                             onclick="Dashmix.layout('sidebar_style_toggle');Dashmix.layout('header_style_toggle');">
-                        <i class="fa fa-toggle-off" id="sidebar-style-toggler"></i>
+                        <i class="fa fa-toggle-off" id="sidebar-style-toggler" aria-hidden="true"></i>
                     </button>
-                    <button type="button" class="btn btn-sm btn-alt-secondary" data-toggle="class-toggle"
-                            data-target="#dark-mode-toggler" data-class="far fa"
+                    <button type="button" class="btn btn-sm btn-alt-secondary"
+                            aria-label="Tungi rejimni yoqish yoki o'chirish"
+                            data-toggle="class-toggle"
+                            data-target="#dark-mode-toggler"
+                            data-class="far fa"
                             onclick="Dashmix.layout('dark_mode_toggle');">
-                        <i class="far fa-moon" id="dark-mode-toggler"></i>
+                        <i class="far fa-moon" id="dark-mode-toggler" aria-hidden="true"></i>
                     </button>
-                    <button type="button" class="btn btn-sm btn-alt-secondary d-lg-none" data-toggle="layout"
+                    <button type="button" class="btn btn-sm btn-alt-secondary d-lg-none"
+                            aria-label="Menyuni yopish"
+                            data-toggle="layout"
                             data-action="sidebar_close">
-                        <i class="fa fa-times-circle"></i>
+                        <i class="fa fa-times-circle" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
@@ -54,226 +57,368 @@
         <div class="js-sidebar-scroll">
             <div class="content-side">
                 <ul class="nav-main">
+                    <li class="nav-main-item">
+                        <a class="nav-main-link{% if not active_filter_label and not search_query %} active{% endif %}"
+                           href="{% url 'index' %}">
+                            <i class="nav-main-link-icon fa fa-book-open" aria-hidden="true"></i>
+                            <span class="nav-main-link-name">Barcha darslar</span>
+                        </a>
+                    </li>
 
-                    <!-- School SideBar Begin -->
-
+                    <!-- School Classes Navigation -->
                     <li class="nav-main-heading">Classes</li>
                     {% for clas in classesSchool %}
-                        <li class="nav-main-item">
-                            <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true"
-                               aria-expanded="false" href="#">
+                        <li class="nav-main-item{% if active_filter_group == clas.name %} open{% endif %}">
+                            <a class="nav-main-link nav-main-link-submenu"
+                               data-toggle="submenu"
+                               aria-haspopup="true"
+                               aria-expanded="{% if active_filter_group == clas.name %}true{% else %}false{% endif %}"
+                               href="#">
                                 <span class="nav-main-link-name">{{ clas.name }}</span>
                             </a>
                             <ul class="nav-main-submenu">
-                                {% for name, science in SciencesSchoolwithNamesClasses %}
-                                    {% if clas.name == name %}
-                                        <li class="nav-main-item">
-                                            <a class="nav-main-link" href="?science={{ science }}">
-                                                <span class="nav-main-link-name">{{ science }}</span>
-                                            </a>
-                                        </li>
-                                    {% endif %}
+                                {% for science in clas.sciences %}
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link{% if selected_science_id == science.id %} active{% elif not selected_science_id and selected_science == science.scienceName %} active{% endif %}"
+                                           href="{% url 'index' %}?science_id={{ science.id }}">
+                                            <span class="nav-main-link-name">{{ science.scienceName }}</span>
+                                        </a>
+                                    </li>
+                                {% empty %}
+                                    <li class="nav-main-item">
+                                        <span class="nav-main-link opacity-50">Fanlar yo'q</span>
+                                    </li>
                                 {% endfor %}
                             </ul>
                         </li>
+                    {% empty %}
+                        <li class="nav-main-item">
+                            <span class="nav-main-link opacity-50">Sinflar mavjud emas</span>
+                        </li>
                     {% endfor %}
 
-
-                    <!-- School SideBar End -->
-                    <!-- Uni SideBar Begin -->
-
+                    <!-- University Courses Navigation -->
                     <li class="nav-main-heading">Courses</li>
                     {% for course in coursesSchool %}
-                        <li class="nav-main-item">
-                            <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true"
-                               aria-expanded="false" href="#">
+                        <li class="nav-main-item{% if active_filter_group == course.name %} open{% endif %}">
+                            <a class="nav-main-link nav-main-link-submenu"
+                               data-toggle="submenu"
+                               aria-haspopup="true"
+                               aria-expanded="{% if active_filter_group == course.name %}true{% else %}false{% endif %}"
+                               href="#">
                                 <span class="nav-main-link-name">{{ course.name }}</span>
                             </a>
                             <ul class="nav-main-submenu">
-                                {% for course_name, science in SciencesUniwithNamesCourses %}
-                                    {% if course.name == course_name %}
-                                        <li class="nav-main-item">
-                                            <a class="nav-main-link" href="?course={{ science }}">
-                                                <span class="nav-main-link-name">{{ science }}</span>
-                                            </a>
-                                        </li>
-                                    {% endif %}
+                                {% for science in course.sciences %}
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link{% if selected_course_science_id == science.id %} active{% elif not selected_course_science_id and selected_course == science.name %} active{% endif %}"
+                                           href="{% url 'index' %}?course_science_id={{ science.id }}">
+                                            <span class="nav-main-link-name">{{ science.name }}</span>
+                                        </a>
+                                    </li>
+                                {% empty %}
+                                    <li class="nav-main-item">
+                                        <span class="nav-main-link opacity-50">Fanlar yo'q</span>
+                                    </li>
                                 {% endfor %}
                             </ul>
                         </li>
+                    {% empty %}
+                        <li class="nav-main-item">
+                            <span class="nav-main-link opacity-50">Kurslar mavjud emas</span>
+                        </li>
                     {% endfor %}
-
-                    <!-- Uni SideBar End -->
-
                 </ul>
             </div>
         </div>
     </nav>
+
     <header id="page-header">
         <div class="content-header">
-            <div class="space-x-1">
-                <button type="button" class="btn btn-alt-secondary" data-toggle="layout" data-action="sidebar_toggle">
-                    <i class="fa fa-fw fa-bars"></i>
+            <div class="d-flex align-items-center gap-2">
+                <button type="button" class="btn btn-alt-secondary"
+                        aria-label="Yon panelni ochish yoki yopish"
+                        data-toggle="layout" data-action="sidebar_toggle">
+                    <i class="fa fa-fw fa-bars" aria-hidden="true"></i>
                 </button>
-                <button type="button" class="btn btn-alt-secondary" data-toggle="layout" data-action="header_search_on">
-                    <i class="fa fa-fw opacity-50 fa-search"></i> <span
-                        class="ms-1 d-none d-sm-inline-block">Search</span>
+                <button type="button" class="btn btn-alt-secondary"
+                        aria-label="Qidiruv panelini ochish"
+                        data-toggle="layout" data-action="header_search_on">
+                    <i class="fa fa-fw opacity-75 fa-search" aria-hidden="true"></i>
+                    <span class="ms-1 d-none d-sm-inline-block">Qidiruv</span>
                 </button>
             </div>
+            <div class="d-none d-md-flex align-items-center">
+                <span class="fs-sm text-muted">Jami topildi: <strong>{{ total_count }}</strong> ta dars</span>
+            </div>
         </div>
+
         <div id="page-header-search" class="overlay-header bg-header-dark">
             <div class="bg-white-10">
                 <div class="content-header">
-                    <form class="w-100" action="{% url 'index' %}" method="GET">
+                    <form class="w-100" action="{% url 'index' %}" method="GET" role="search">
+                        {% if selected_science_id %}
+                            <input type="hidden" name="science_id" value="{{ selected_science_id }}">
+                        {% elif selected_course_science_id %}
+                            <input type="hidden" name="course_science_id" value="{{ selected_course_science_id }}">
+                        {% elif selected_science %}
+                            <input type="hidden" name="science" value="{{ selected_science }}">
+                        {% elif selected_course %}
+                            <input type="hidden" name="course" value="{{ selected_course }}">
+                        {% endif %}
                         <div class="input-group">
-                            <button type="button" class="btn btn-alt-primary" data-toggle="layout"
+                            <button type="button" class="btn btn-alt-primary"
+                                    aria-label="Qidiruvni yopish"
+                                    data-toggle="layout"
                                     data-action="header_search_off">
-                                <i class="fa fa-fw fa-times-circle"></i>
+                                <i class="fa fa-fw fa-times-circle" aria-hidden="true"></i>
                             </button>
-                            <input type="text" class="form-control border-0" placeholder="Search or hit ESC.."
-                                   id="page-header-search-input" name="page-header-search-input"
+                            <input type="search" class="form-control border-0"
+                                   placeholder="Mavzu, fan yoki PDF ichidan qidiring (ESC — yopish)..."
+                                   aria-label="Darslarni qidirish"
+                                   id="page-header-search-input"
+                                   name="page-header-search-input"
                                    value="{{ search_query }}">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa fa-fw fa-search" aria-hidden="true"></i>
+                            </button>
                         </div>
                     </form>
                 </div>
             </div>
         </div>
+
         <div id="page-header-loader" class="overlay-header bg-header-dark">
             <div class="bg-white-10">
                 <div class="content-header">
                     <div class="w-100 text-center">
-                        <i class="fa fa-fw fa-sun fa-spin text-white"></i>
+                        <i class="fa fa-fw fa-sun fa-spin text-white" aria-hidden="true"></i>
                     </div>
                 </div>
             </div>
         </div>
     </header>
+
     <main id="main-container">
-        <div class="bg-body-light">
-            <div class="content content-full">
-                <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
-                    <h1 class="flex-grow-1 fs-3 fw-semibold my-2 my-sm-3">
-                        <a href="{% url 'index' %}" style="text-decoration: none; color: inherit;">All Lessons</a>
-                    </h1>
+        <div class="bg-body-light border-bottom">
+            <div class="content content-full py-3">
+                <div class="d-flex flex-column flex-md-row justify-content-md-between align-items-md-center gap-3">
+                    <div>
+                        <h1 class="fs-3 fw-semibold mb-1">
+                            <a href="{% url 'index' %}" class="text-decoration-none text-reset">
+                                {% if active_filter_label %}
+                                    {{ active_filter_label }}
+                                {% else %}
+                                    All Lessons
+                                {% endif %}
+                            </a>
+                        </h1>
+                        {% if active_filter_group %}
+                            <div class="fs-sm text-muted">{{ active_filter_group }}</div>
+                        {% endif %}
+                    </div>
 
-
-{#                    <nav class="flex-shrink-0 my-2 my-sm-0 ms-sm-3" aria-label="breadcrumb">#}
-{#                      <ol class="breadcrumb">#}
-{#                        <li class="breadcrumb-item">Hour</li>#}
-{#                        <li class="breadcrumb-item active" aria-current="page">File</li>#}
-{#                      </ol>#}
-{#                    </nav>#}
-
+                    <form class="portal-search-form" action="{% url 'index' %}" method="GET" role="search">
+                        {% if selected_science_id %}
+                            <input type="hidden" name="science_id" value="{{ selected_science_id }}">
+                        {% elif selected_course_science_id %}
+                            <input type="hidden" name="course_science_id" value="{{ selected_course_science_id }}">
+                        {% elif selected_science %}
+                            <input type="hidden" name="science" value="{{ selected_science }}">
+                        {% elif selected_course %}
+                            <input type="hidden" name="course" value="{{ selected_course }}">
+                        {% endif %}
+                        <div class="input-group">
+                            <input type="search" class="form-control"
+                                   name="page-header-search-input"
+                                   value="{{ search_query }}"
+                                   placeholder="Mavzu, fan yoki PDF matnidan qidiring..."
+                                   aria-label="Mavzu, fan yoki PDF matnidan qidiring">
+                            <button type="submit" class="btn btn-primary" aria-label="Qidirish">
+                                <i class="fa fa-search" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>
 
-        <!-- Table Section -->
+        <div class="content content-full">
+            {% if active_filter_label or search_query %}
+                <div class="portal-filter-bar" aria-label="Faol filtrlar">
+                    {% if active_filter_label %}
+                        <span class="portal-filter-chip">
+                            <i class="fa fa-filter fa-xs" aria-hidden="true"></i>
+                            {% if active_filter_group %}{{ active_filter_group }}: {% endif %}{{ active_filter_label }}
+                        </span>
+                    {% endif %}
+                    {% if search_query %}
+                        <span class="portal-filter-chip">
+                            <i class="fa fa-search fa-xs" aria-hidden="true"></i>
+                            “{{ search_query }}”
+                        </span>
+                    {% endif %}
+                    <a href="{% url 'index' %}" class="btn btn-sm btn-alt-secondary">
+                        <i class="fa fa-times me-1" aria-hidden="true"></i>Filtrni tozalash
+                    </a>
+                </div>
+            {% endif %}
 
-        <div class="table-container" style="margin-top: 50px">
-            <h3 style="margin: 25px">
-                Classes Lessons
-            </h3>
-            <table>
-                <thead>
-                <tr>
-                    <th style="width: 5%;">T/r</th>
-                    <th style="width: 40%;">Mavzu Nomi</th>
-                    <th style="width: 30%;">Soati</th>
-                    <th style="width: 25%;">PDF</th>
-                </tr>
-                </thead>
-                <tbody>
-                {% for lesson in Lessonschool %}
-                    <tr>
-                        <td>{{ forloop.counter }}</td>
-                        <td>{{ lesson.lessonName }}</td>
-                        <td>{{ lesson.time }}</td>
-                        <td>
-                            {% if lesson.pdfFile %}
-                                <a href="{% url 'download_pdf' 'school' lesson.id %}" target="_blank"
-                                   download>{{ lesson.lessonName }}.pdf</a>
-                            {% else %}
-                                Fayl mavjud emas
-                            {% endif %}
-                        </td>
+            {% if show_school_section %}
+                <section class="lesson-card" aria-labelledby="school-lessons-heading">
+                    <div class="lesson-card-header">
+                        <h2 id="school-lessons-heading" class="lesson-card-title">
+                            <i class="fa fa-school text-primary" aria-hidden="true"></i>
+                            Classes Lessons
+                        </h2>
+                        <span class="lesson-count-badge">{{ school_count }}</span>
+                    </div>
+                    <div class="lesson-table-wrapper">
+                        <table class="lesson-table">
+                            <thead>
+                            <tr>
+                                <th scope="col" class="col-index">T/r</th>
+                                <th scope="col" class="col-topic">Mavzu Nomi</th>
+                                <th scope="col" class="col-hours">Soati</th>
+                                <th scope="col" class="col-file">Fayl</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for lesson in Lessonschool %}
+                                <tr>
+                                    <td class="col-index">{{ forloop.counter }}</td>
+                                    <td class="col-topic">
+                                        <div class="lesson-topic-title">{{ lesson.lessonName }}</div>
+                                        {% if not active_filter_label %}
+                                            <div class="lesson-topic-meta">
+                                                {{ lesson.classes.name }} &middot; {{ lesson.science.scienceName }}
+                                            </div>
+                                        {% endif %}
+                                    </td>
+                                    <td class="col-hours">
+                                        <span class="lesson-hours-pill">
+                                            <i class="far fa-clock fa-xs" aria-hidden="true"></i>
+                                            {{ lesson.time }} soat
+                                        </span>
+                                    </td>
+                                    <td class="col-file">
+                                        {% if lesson.pdfFile %}
+                                            <a class="lesson-download-btn"
+                                               href="{% url 'download_pdf' 'school' lesson.id %}"
+                                               rel="noopener noreferrer"
+                                               download>
+                                                <i class="fa {{ lesson.file_icon_class }}" aria-hidden="true"></i>
+                                                <span>Yuklab olish</span>
+                                                {% if lesson.file_extension %}
+                                                    <span class="lesson-file-ext">.{{ lesson.file_extension|upper }}</span>
+                                                {% endif %}
+                                            </a>
+                                        {% else %}
+                                            <span class="lesson-no-file">Fayl mavjud emas</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="4" class="lesson-empty-state">
+                                        <i class="fa fa-folder-open d-block" aria-hidden="true"></i>
+                                        Hech qanday dars topilmadi
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            {% endif %}
 
-                    </tr>
-                {% empty %}
-                    <tr>
-                        <td colspan="4">Hech qanday dars topilmadi</td>
-                    </tr>
-                {% endfor %}
-                </tbody>
-
-            </table>
-
+            {% if show_uni_section %}
+                <section class="lesson-card" aria-labelledby="uni-lessons-heading">
+                    <div class="lesson-card-header">
+                        <h2 id="uni-lessons-heading" class="lesson-card-title">
+                            <i class="fa fa-graduation-cap text-primary" aria-hidden="true"></i>
+                            Courses Lessons
+                        </h2>
+                        <span class="lesson-count-badge">{{ uni_count }}</span>
+                    </div>
+                    <div class="lesson-table-wrapper">
+                        <table class="lesson-table">
+                            <thead>
+                            <tr>
+                                <th scope="col" class="col-index">T/r</th>
+                                <th scope="col" class="col-topic">Mavzu Nomi</th>
+                                <th scope="col" class="col-hours">Soati</th>
+                                <th scope="col" class="col-file">Fayl</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for lesson in Lessonsuni %}
+                                <tr>
+                                    <td class="col-index">{{ forloop.counter }}</td>
+                                    <td class="col-topic">
+                                        <div class="lesson-topic-title">{{ lesson.name }}</div>
+                                        {% if not active_filter_label %}
+                                            <div class="lesson-topic-meta">
+                                                {{ lesson.course.name }} &middot; {{ lesson.science.name }}
+                                            </div>
+                                        {% endif %}
+                                    </td>
+                                    <td class="col-hours">
+                                        <span class="lesson-hours-pill">
+                                            <i class="far fa-clock fa-xs" aria-hidden="true"></i>
+                                            {{ lesson.time }} soat
+                                        </span>
+                                    </td>
+                                    <td class="col-file">
+                                        {% if lesson.pdfFile %}
+                                            <a class="lesson-download-btn"
+                                               href="{% url 'download_pdf' 'uni' lesson.id %}"
+                                               rel="noopener noreferrer"
+                                               download>
+                                                <i class="fa {{ lesson.file_icon_class }}" aria-hidden="true"></i>
+                                                <span>Yuklab olish</span>
+                                                {% if lesson.file_extension %}
+                                                    <span class="lesson-file-ext">.{{ lesson.file_extension|upper }}</span>
+                                                {% endif %}
+                                            </a>
+                                        {% else %}
+                                            <span class="lesson-no-file">Fayl mavjud emas</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="4" class="lesson-empty-state">
+                                        <i class="fa fa-folder-open d-block" aria-hidden="true"></i>
+                                        Hech qanday dars topilmadi
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            {% endif %}
         </div>
-        <div class="table-container" style="margin-top: 50px">
-            <h3 style="margin: 25px">
-                Courses Lessons
-            </h3>
-            <table>
-                <thead>
-                <tr>
-                    <th style="width: 5%;">T/r</th>
-                    <th style="width: 40%;">Mavzu Nomi</th>
-                    <th style="width: 30%;">Soati</th>
-                    <th style="width: 25%;">PDF</th>
-                </tr>
-                </thead>
-                <tbody>
-                {% if Lessonsuni %}
-                    {% for lesson in Lessonsuni %}
-                        <tr>
-                            <td>{{ forloop.counter }}</td>
-                            <td>{{ lesson.name }}</td>
-                            <td>{{ lesson.time }}</td>
-                            <td>
-                                {% if lesson.pdfFile %}
-                                    <a href="{% url 'download_pdf' 'uni' lesson.id %}" target="_blank"
-                                       download>{{ lesson.name }}.pdf</a>
-                                {% else %}
-                                    Fayl mavjud emas
-                                {% endif %}
-                            </td>
-
-                        </tr>
-                    {% empty %}
-                        <tr>
-                            <td colspan="4">Hech qanday dars topilmadi</td>
-                        </tr>
-                    {% endfor %}
-                {% else %}
-                    <tr>
-                        <td colspan="4">Hech qanday dars topilmadi</td>
-                    </tr>
-                {% endif %}
-                </tbody>
-
-            </table>
-
-        </div>
-
-
     </main>
-    <footer id="page-footer" class="bg-body-light" style="margin-top: 50px">
-        <div class="content py-0">
+
+    <footer id="page-footer" class="bg-body-light">
+        <div class="content py-2">
             <div class="row fs-sm">
                 <div class="col-sm-6 order-sm-2 mb-1 mb-sm-0 text-center text-sm-end">
-                    Crafted with <i class="fa fa-heart text-danger"></i> by <a class="fw-semibold"
-                                                                               href="https://telegram.me/StackOverFlow2024"
-                                                                               target="_blank">coderdiyorjon</a>
+                    Crafted with <i class="fa fa-heart text-danger" aria-hidden="true"></i> by
+                    <a class="fw-semibold" href="https://telegram.me/StackOverFlow2024"
+                       target="_blank" rel="noopener noreferrer">coderdiyorjon</a>
                 </div>
                 <div class="col-sm-6 order-sm-1 text-center text-sm-start">
-                    <a class="fw-semibold" href="https://student.jbnuu.uz" target="_blank">Lessons List</a> &copy; <span
-                        data-toggle="year-copy"></span>
+                    <a class="fw-semibold" href="https://student.jbnuu.uz"
+                       target="_blank" rel="noopener noreferrer">Lessons List</a>
+                    &copy; <span data-toggle="year-copy"></span>
                 </div>
             </div>
         </div>
     </footer>
 </div>
 <script src="{% static 'js/dashmix.app.min.js' %}"></script>
-
 </body>
 </html>

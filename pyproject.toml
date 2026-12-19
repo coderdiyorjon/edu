@@ -1,0 +1,35 @@
+[project]
+name = "edu-lessons-portal"
+version = "1.1.0"
+description = "Educational lessons and materials portal built with Django and PyMuPDF"
+requires-python = ">=3.11,<3.14"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+exclude = [
+    ".venv",
+    "*/migrations/*",
+    "staticfiles",
+    "static",
+    "media",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "W",   # pycodestyle warnings
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "S",   # flake8-bandit (basic security checks)
+    "DJ",  # flake8-django
+]
+ignore = [
+    "S101",  # allow assert in tests
+    "E501",  # line length handled by formatter
+]
+
+[tool.ruff.lint.per-file-ignores]
+"*/tests.py" = ["S105", "S106"]

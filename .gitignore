@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables & secrets
+.env
+.env.local
+.env.*.local
+
+# Django collected static files & logs
+staticfiles/
+*.log
+
+# Container runtime data directory
+data/
+
+# IDEs & editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Note: db.sqlite3 and media/ are currently tracked in Git for this repository's
+# existing dataset. For production deployments, store them outside version control.

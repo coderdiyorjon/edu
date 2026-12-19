@@ -1,4 +1,4 @@
-from django.shortcuts import render
+"""Views for the classes app.
 
-# Create your views here.
-
+Student-facing portal views are currently consolidated in `courses.views`.
+"""

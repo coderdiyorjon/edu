@@ -1,43 +1,303 @@
-/* styles.css */
+/* Custom lesson portal styles integrated with Dashmix light & dark themes */
 
-.table-container {
-    width: 1175px;
-    margin: 0 auto;
-    overflow-x: auto;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+.lesson-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    overflow: hidden;
+    margin-bottom: 1.75rem;
 }
 
-table {
+.lesson-card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #e2e8f0;
+    background-color: #f8fafc;
+}
+
+.lesson-card-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.lesson-count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.75rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background-color: #e0e7ff;
+    color: #3730a3;
+}
+
+.lesson-table-wrapper {
     width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.lesson-table {
+    width: 100%;
+    margin-bottom: 0;
     border-collapse: collapse;
+    table-layout: auto;
 }
 
-th, td {
-    padding: 12px;
-    text-align: left;
-    border: 1px solid #ddd;
-}
-
-th {
-    background-color: #6576e4;
-    color: #ffffff;
-    font-weight: bold;
+.lesson-table thead th {
+    padding: 0.85rem 1.15rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
+    color: #475569;
+    background-color: #f1f5f9;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
 }
 
-td {
-    color: #555;
-    background-color: #f8f7fc;
+.lesson-table tbody td {
+    padding: 0.9rem 1.15rem;
+    vertical-align: middle;
+    color: #334155;
+    border-bottom: 1px solid #f1f5f9;
 }
 
-.table-container::-webkit-scrollbar {
-    width: 8px;
+.lesson-table tbody tr:last-child td {
+    border-bottom: none;
 }
 
-.table-container::-webkit-scrollbar-thumb {
-    background-color: #d1d1d1;
+.lesson-table tbody tr:hover {
+    background-color: #f8fafc;
 }
 
-.table-container::-webkit-scrollbar-track {
-    background-color: #f4f4f9;
+.col-index {
+    width: 3.5rem;
+    text-align: center;
+    color: #64748b;
+    font-variant-numeric: tabular-nums;
+}
+
+.col-topic {
+    min-width: 14rem;
+    max-width: 36rem;
+}
+
+.col-hours {
+    width: 8rem;
+    white-space: nowrap;
+}
+
+.col-file {
+    width: 14rem;
+    white-space: nowrap;
+}
+
+.lesson-topic-title {
+    font-weight: 600;
+    color: #0f172a;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    line-height: 1.4;
+}
+
+.lesson-topic-meta {
+    margin-top: 0.2rem;
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.lesson-hours-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 9999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    background-color: #f1f5f9;
+    color: #334155;
+}
+
+.lesson-download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    background-color: #eef2ff;
+    color: #3730a3;
+    border: 1px solid #c7d2fe;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.lesson-download-btn:hover,
+.lesson-download-btn:focus-visible {
+    background-color: #4f46e5;
+    border-color: #4f46e5;
+    color: #ffffff;
+}
+
+.lesson-download-btn:hover i,
+.lesson-download-btn:focus-visible i {
+    color: #ffffff !important;
+}
+
+.lesson-file-ext {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    opacity: 0.85;
+}
+
+.lesson-no-file {
+    font-size: 0.82rem;
+    color: #94a3b8;
+    font-style: italic;
+}
+
+.lesson-empty-state {
+    padding: 2.5rem 1.25rem;
+    text-align: center;
+    color: #64748b;
+}
+
+.lesson-empty-state i {
+    font-size: 1.75rem;
+    margin-bottom: 0.6rem;
+    opacity: 0.6;
+}
+
+.portal-search-form {
+    max-width: 28rem;
+    width: 100%;
+}
+
+.portal-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.portal-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    background-color: #e0e7ff;
+    color: #312e81;
+}
+
+/* Error page layout */
+.error-page-card {
+    max-width: 34rem;
+    margin: 10vh auto 0;
+    padding: 2.25rem;
+    border-radius: 0.85rem;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    text-align: center;
+}
+
+/* Dark mode support (Dashmix toggles .dark-mode on #page-container) */
+.dark-mode .lesson-card,
+.dark-mode .error-page-card {
+    background-color: #1f2937;
+    border-color: #334155;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.dark-mode .lesson-card-header {
+    background-color: #111827;
+    border-bottom-color: #334155;
+}
+
+.dark-mode .lesson-card-title,
+.dark-mode .lesson-topic-title {
+    color: #f1f5f9;
+}
+
+.dark-mode .lesson-count-badge,
+.dark-mode .portal-filter-chip {
+    background-color: #312e81;
+    color: #e0e7ff;
+}
+
+.dark-mode .lesson-table thead th {
+    background-color: #172030;
+    color: #cbd5e1;
+    border-bottom-color: #334155;
+}
+
+.dark-mode .lesson-table tbody td {
+    color: #e2e8f0;
+    border-bottom-color: #293548;
+}
+
+.dark-mode .lesson-table tbody tr:hover {
+    background-color: #263244;
+}
+
+.dark-mode .col-index,
+.dark-mode .lesson-topic-meta,
+.dark-mode .lesson-empty-state {
+    color: #94a3b8;
+}
+
+.dark-mode .lesson-hours-pill {
+    background-color: #334155;
+    color: #e2e8f0;
+}
+
+.dark-mode .lesson-download-btn {
+    background-color: #312e81;
+    border-color: #4338ca;
+    color: #e0e7ff;
+}
+
+.dark-mode .lesson-download-btn:hover,
+.dark-mode .lesson-download-btn:focus-visible {
+    background-color: #6366f1;
+    border-color: #6366f1;
+    color: #ffffff;
+}
+
+.dark-mode .lesson-no-file {
+    color: #64748b;
+}
+
+@media (max-width: 767.98px) {
+    .lesson-card-header {
+        padding: 0.85rem 1rem;
+    }
+
+    .lesson-table thead th,
+    .lesson-table tbody td {
+        padding: 0.7rem 0.75rem;
+    }
+
+    .col-file {
+        width: auto;
+    }
 }
