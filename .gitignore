@@ -37,3 +37,7 @@ Thumbs.db
 
 # Note: db.sqlite3 and media/ are currently tracked in Git for this repository's
 # existing dataset. For production deployments, store them outside version control.
+
+.github/
+.idea/
+-p/

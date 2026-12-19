@@ -136,7 +136,7 @@ def index(request):
     lessons_uni = list(uni_qs) if show_uni_section else []
 
     context = {
-        "title": "Javlon Domla Zo'r",
+        "title": "edu",
         "classesSchool": classes_school,
         "coursesSchool": courses_uni,
         "Lessonschool": lessons_school,
